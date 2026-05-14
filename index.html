@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SING3R-SLAM">
+  <meta name="keywords" content="SLAM, Gaussian Splatting, 3D Reconstruction">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SING3R-SLAM</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/favicon.ico", type="image/x-icon">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<!-- <nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+    </div>
+
+  </div>
+</nav> -->
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">SING3R-SLAM: Submap-based Indoor Monocular Gaussian SLAM with 3D Reconstruction Priors</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"></span>
+              <a href="https://li-kunyi.github.io/">Kunyi Li</a><sup>1,3</sup>,
+            </span>
+
+            <span class="author-block"></span>
+              <a href="https://m-niemeyer.github.io/">Michael Niemeyer</a><sup>2</sup>,
+            </span>
+
+            <span class="author-block"></span>
+              <a href="https://scholar.google.com/citations?user=OxZ9S6oAAAAJ&hl=en">Sen Wang</a><sup>1,3</sup>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=YuWTPaIAAAAJ&hl=en">Stefano Gasperini</a><sup>1,3,4</sup>,
+            </span>
+
+            <span class="author-block">
+              <a href="https://www.professoren.tum.de/en/navab-nassir">Nassir Navab</a><sup>1,3</sup>
+            </span>
+
+            <span class="author-block">
+              <a href="https://federicotombari.github.io/">Federico Tombari</a><sup>1,2,3</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Technical University of Munich,</span>
+            <span class="author-block"><sup>2</sup>Google,</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>3</sup>Munich Center for Machine Learning,</span>
+            <span class="author-block"><sup>4</sup>Visualais</span> 
+          </div>
+
+          <!-- <h1 class="cvpr-title">***</h1> -->
+
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/pdf/2605.06088"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span> -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2511.17207"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <!-- <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span> -->
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (Coming Soon)</span>
+                </a>
+              </span>
+              <!-- Dataset Link. -->
+              <!-- < span class="link-block">
+                <a href="https://github.com/google/nerfies/releases/tag/0.1"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a>
+            </div>  -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="publication-image">
+            <img src="./static/images/teaser.jpg"
+                alt="teaser"
+                style="width: 100%; height: auto;">
+          </div>
+
+          <h2 class="title is-3">Abstract</h2>
+
+          <div class="content has-text-justified">
+            <p>
+              Recent advances in dense 3D reconstruction have demonstrated strong capability 
+              in accurately capturing local geometry. However, extending these methods to 
+              incremental global reconstruction, as required in SLAM systems, remains challenging. 
+              Without explicit modeling of global geometric consistency, existing approaches 
+              often suffer from accumulated drift, scale inconsistency, and suboptimal local geometry.
+              To address these issues, we propose SING3R-SLAM, a globally consistent Gaussian-based 
+              monocular indoor SLAM framework. Our approach represents the scene with a Global Gaussian Map 
+              that serves as a persistent, differentiable memory, incorporates local geometric reconstruction 
+              via submap-level global alignment, and leverages global map's consistency to further refine 
+              local geometry. This design enables efficient and versatile 3D mapping for multiple downstream 
+              applications. Extensive experiments show that SING3R-SLAM achieves state-of-the-art performance 
+              in pose estimation, 3D reconstruction, and novel view rendering. It improves pose accuracy by 
+              over 10%, produces finer and more detailed geometry, and maintains a compact and memory-efficient 
+              global representation on real-world datasets.
+          </div>
+
+          <div class="publication-image">
+            <img src="./static/images/pipeline.jpg"
+                alt="pipeline"
+                style="width: 100%; height: auto;">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Reconstructed Point Clouds on 7-scenes (office)</h2>
+        <div class="content has-text-justified">
+          <p>
+            We present three video sequences of the reconstructed point cloud on 7-scenes (office) from different viewpoints.
+            The first sequence shows a top-down view, where our method produces a notably cleaner and more coherent point cloud.
+            The other two sequences provide zoom-in views of the left and middle walls. 
+            These close-up inspections demonstrate that our method reconstructs each wall as a single, 
+            well-aligned surface, whereas MASt3R-SLAM and VGGT-SLAM exhibit misalignment across views, 
+            resulting in ghosting artifacts and incorrect geometry.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">MASt3R-SLAM</h2>
+            <video id="mast3r" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Master3R_office.mp4"
+                      type="video/mp4">
+            </video>
+            <!-- <p class="subtitle is-6"> Top-Down View</p> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">VGGT-SLAM</h2>
+            <video id="vggt" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/VGGT_office.mp4"
+                      type="video/mp4">
+            </video>
+            <!-- <p class="subtitle is-6"> Top-Down View</p> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">SING3R-SLAM(Ours)</h2>
+            <video id="ours" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Ours_office.mp4"
+                      type="video/mp4">
+            </video>
+            <!-- <p class="subtitle is-6"> Top-Down View</p> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="mast3r" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Master3R_office_1.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> MASt3R-SLAM reconstructs a single unified wall but contains many floating artifacts on the table. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="vggt" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/VGGT_office_1.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> VGGT-SLAM produces multiple walls and fails to align them properly. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="ours" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Ours_office_1.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> Our method generates a single unified wall without any floating artifacts. </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="mast3r" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Master3R_office_2.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> MASt3R-SLAM fails to accurately align the wall and produces numerous floating artifacts. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="vggt" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/VGGT_office_2.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> VGGT-SLAM generates a noisy reconstruction with many floating artifacts. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="ours" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Ours_office_2.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> Our method achieves a clean and coherent reconstruction. </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3"> </h2>
+        <div class="content has-text-justified">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Reconstructed Meshes on ScanNet-v2 (scene0000)</h2>
+        <div class="content has-text-justified">
+          <p>
+            We show the reconstructed meshes from different viewpoints, compared with the ground truth and HI-SLAM2. 
+            Our method successfully reconstructs the bicycle in scene_0000, which HI-SLAM2 fails to recover. 
+            Even in the ground truth, the bicycle geometry is incomplete, highlighting that our approach can recover fine object details. 
+            We provide two video sequences: a top-down view of the full scene and a zoom-in view on the bicycle, 
+            clearly demonstrating the improved reconstruction fidelity of our method.     
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">      
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">Ground Truth</h2>
+            <video id="gt" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/GT_0000.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">HI-SLAM2</h2>
+            <video id="hislam" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/HI-SLAM_0000.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content has-text-centered">
+            <h2 class="title is-3">SING3R-SLAM(Ours)</h2>
+            <video id="oursscannet" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Ours_0000.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="gt1" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/GT_0000_1.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="hislam1" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/HI-SLAM_0000_1.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> HI-SLAM2 provides clean mesh, but without fine details such as the bicycle. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video id="oursscannet1" autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/Ours_0000_1.mp4"
+                      type="video/mp4">
+            </video>
+            <p class="subtitle is-6"> Our method reconstructs the scene with high fidelity, capturing fine details such as the bicycle, which is typically challenging to recover. </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+
+</body>
+</html>
